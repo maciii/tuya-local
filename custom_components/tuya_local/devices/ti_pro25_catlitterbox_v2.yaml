@@ -1,0 +1,183 @@
+name: Cat litter box
+products:
+  - id: n87cmg0ohxjldxv0
+    manufacturer: Ti
+    model: Pro25 (2026 revision)
+    model_id: WDL-MS01-260518
+entities:
+  - entity: button
+    name: Clean
+    icon: "mdi:shimmer"
+    dps:
+      - id: 3
+        type: boolean
+        name: button
+  - entity: switch
+    translation_key: auto_clean
+    category: config
+    dps:
+      - id: 4
+        type: boolean
+        name: switch
+  - entity: number
+    name: Clean wait time
+    category: config
+    class: duration
+    icon: "mdi:timer"
+    dps:
+      - id: 5
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 1
+          max: 60
+  - entity: sensor
+    name: Cat weight
+    icon: "mdi:cat"
+    class: weight
+    dps:
+      - id: 6
+        type: integer
+        name: sensor
+        unit: g
+        class: measurement
+  - entity: sensor
+    name: Visits
+    icon: "mdi:counter"
+    dps:
+      - id: 7
+        type: integer
+        name: sensor
+        class: total_increasing
+  - entity: sensor
+    name: Visit duration
+    class: duration
+    dps:
+      - id: 8
+        type: integer
+        name: sensor
+        unit: s
+        class: measurement
+  - entity: switch
+    translation_key: do_not_disturb
+    category: config
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+  - entity: time
+    # The device only accepts start times up to 19:00 (1140), later values
+    # are acknowledged with a beep but discarded. The app shows later times
+    # but never sends them to the device.
+    name: Do not disturb start
+    category: config
+    dps:
+      - id: 11
+        type: integer
+        name: minute
+        range:
+          min: 0
+          max: 1140
+  - entity: time
+    name: Do not disturb end
+    category: config
+    dps:
+      - id: 12
+        type: integer
+        name: minute
+        range:
+          min: 0
+          max: 1439
+  - entity: number
+    name: Clean angle calibration
+    category: config
+    icon: "mdi:angle-acute"
+    dps:
+      - id: 105
+        type: integer
+        name: value
+        range:
+          min: -5
+          max: 5
+  - entity: binary_sensor
+    # On for 30 minutes after cleaning or manual deodorization; interrupted when
+    # the waste bin is opened, a cat enters, or cleaning starts.
+    name: Deodorizing
+    class: running
+    icon: "mdi:leaf"
+    dps:
+      - id: 107
+        type: boolean
+        name: sensor
+  - entity: switch
+    # App shows this as "Turn off infrared to adapt to the cat house",
+    # so the dp is inverted to give a positive switch.
+    name: Infrared detection
+    category: config
+    icon: "mdi:motion-sensor"
+    dps:
+      - id: 111
+        type: boolean
+        name: switch
+        mapping:
+          - dps_val: false
+            value: true
+          - dps_val: true
+            value: false
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 112
+        type: boolean
+        name: lock
+  - entity: sensor
+    # Live scale reading, holds the last value when idle.
+    name: Live weight
+    category: diagnostic
+    icon: "mdi:scale"
+    class: weight
+    dps:
+      - id: 114
+        type: integer
+        name: sensor
+        unit: g
+        class: measurement
+  - entity: number
+    # App limits this to 0-60, but the device accepts and keeps up to 120.
+    name: Clean interval
+    category: config
+    icon: "mdi:update"
+    dps:
+      - id: 115
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 0
+          max: 120
+  - entity: number
+    name: Bin full calibration
+    category: config
+    icon: "mdi:trash-can"
+    dps:
+      - id: 116
+        type: integer
+        name: value
+        range:
+          min: 10
+          max: 25
+  - entity: number
+    name: Weight threshold
+    category: config
+    class: weight
+    icon: "mdi:scale"
+    dps:
+      - id: 119
+        type: integer
+        name: value
+        unit: g
+        range:
+          min: 600
+          max: 1500
