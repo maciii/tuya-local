@@ -92,6 +92,14 @@ entities:
         range:
           min: 0
           max: 1439
+  - entity: light
+    # Light ring around the control panel, on/off only.
+    translation_key: indicator
+    category: config
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
   - entity: number
     name: Clean angle calibration
     category: config
